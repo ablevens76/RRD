@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} (zero-deps stdlib)
+    # Pinned: setup-python has no 3.9 build for Ubuntu 26.04 (ubuntu-latest)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify bytecode compilation
+        run: python -m compileall -q pattern_projector tests
+
+      - name: Run unit test suite (pure stdlib)
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify zero-NumPy import and test run
+        run: |
+          python -c "import sys; sys.modules['numpy'] = None; import unittest; res = unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.discover('tests')); raise SystemExit(0 if res.wasSuccessful() else 1)"
+
+      - name: CLI smoke check (masks + safety + parity + report)
+        run: |
+          python -m pattern_projector masks --method hadamard --k 8 --out-json /tmp/m.json --out-svg /tmp/g.svg > /dev/null
+          python -m pattern_projector safety --n 16 --vpp 20 --distance 0.5 --duty 0.25 --coherent --out-svg /tmp/s.svg > /dev/null
+          python -m pattern_projector parity --k 8 --m 8 --include-c > /dev/null
+          python -m pattern_projector report --profile examples/daw_9pad_profile.json --out /tmp/report.html > /dev/null
+          test -s /tmp/report.html
