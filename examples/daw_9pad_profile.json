@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "name": "DAW-9Pad-Synthetic",
+  "units": "cm",
+  "description": "Synthetic 3x3 receiver pad geometry (illustrative offline example; not hardware calibration data).",
+  "nodes": [
+    { "id": "P0", "x": -10.0, "y": 10.0, "z": 0.0, "role": "pad" },
+    { "id": "P1", "x": 0.0, "y": 10.0, "z": 0.0, "role": "pad" },
+    { "id": "P2", "x": 10.0, "y": 10.0, "z": 0.0, "role": "pad" },
+    { "id": "P3", "x": -10.0, "y": 0.0, "z": 0.0, "role": "pad" },
+    { "id": "P4", "x": 0.0, "y": 0.0, "z": 0.0, "role": "pad" },
+    { "id": "P5", "x": 10.0, "y": 0.0, "z": 0.0, "role": "pad" },
+    { "id": "P6", "x": -10.0, "y": -10.0, "z": 0.0, "role": "pad" },
+    { "id": "P7", "x": 0.0, "y": -10.0, "z": 0.0, "role": "pad" },
+    { "id": "P8", "x": 10.0, "y": -10.0, "z": 0.0, "role": "pad" }
+  ]
+}

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pattern-projector-blackbox"
+version = "1.0.0"
+description = "Pure-Python scientific toolkit for orthogonal spatial masks, acoustic SPL/NIOSH/OSHA safety, ROC/AUC parity verification, Blender schema roundtrip, and zero-CDN forensic HTML reports."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Aaron Blevens", email = "ablevens76@users.noreply.github.com" }]
+requires-python = ">=3.9"
+keywords = [
+    "acoustics",
+    "hadamard",
+    "gram-schmidt",
+    "spl",
+    "niosh",
+    "osha",
+    "roc-auc",
+    "signal-processing",
+    "spatial-projection",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+numpy = ["numpy>=1.21"]
+gui = ["PyQt5>=5.15", "matplotlib>=3.5"]
+midi = ["mido>=1.2", "python-rtmidi>=1.4"]
+hid = ["pynput>=1.7"]
+
+[project.scripts]
+pattern-projector = "pattern_projector.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pattern_projector*"]
